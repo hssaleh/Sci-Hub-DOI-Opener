@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sci-Hub DOI Opener</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="popup-header">
+        <div class="brand">
+          <img src="icons/icon32.png" alt="" width="24" height="24" class="brand-icon" />
+          <div>
+            <h1 class="brand-title">Sci-Hub DOI Opener</h1>
+            <p class="brand-subtitle">Automatic mirror &amp; DOI resolver</p>
+          </div>
+        </div>
+        <span id="source-badge" class="source-tag">Loading</span>
+      </header>
+
+      <section class="stats-card" aria-label="Mirror cache summary">
+        <div class="stat-row stat-row-select">
+          <label for="mirror-select" class="stat-label">Active mirror</label>
+          <select id="mirror-select" class="mirror-select mono">
+            <option value="auto">Auto</option>
+          </select>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Mirrors loaded</span>
+          <span id="mirror-count" class="stat-value">—</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Last updated</span>
+          <span id="last-updated" class="stat-value">—</span>
+        </div>
+      </section>
+
+      <section class="actions" aria-label="Extension actions">
+        <button id="open-doi-btn" type="button" class="btn btn-primary">
+          Open DOI from this page
+        </button>
+        <button id="refresh-btn" type="button" class="btn btn-secondary">
+          Refresh mirrors
+        </button>
+      </section>
+
+      <p id="feedback-msg" class="feedback" role="status" aria-live="polite" hidden></p>
+
+      <section class="mirror-section" aria-label="Ranked mirrors">
+        <div class="section-head">
+          <h2 class="section-title">Mirror Priority</h2>
+          <span class="section-hint">sci-hub.shop</span>
+        </div>
+        <ul id="mirror-list" class="mirror-list"></ul>
+      </section>
+    </main>
+
+    <script src="lib/doi.js"></script>
+    <script src="lib/mirrors.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

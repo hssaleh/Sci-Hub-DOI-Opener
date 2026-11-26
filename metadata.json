@@ -1,0 +1,6 @@
+{
+  "name": "Sci-Hub DOI Opener",
+  "description": "Manifest V3 browser extension that detects DOIs on pages, links, or selections and opens them via live Sci-Hub mirrors from sci-hub.shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
